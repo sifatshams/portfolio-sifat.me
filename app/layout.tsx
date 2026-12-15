@@ -4,6 +4,7 @@ import Providers from "@/components/providers";
 import { CursorFollower } from "@/components/ui/cursor-follower";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { SifatAI } from "@/components/ui/sifats-ai";
 import { SITE } from "@/lib/data";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
@@ -57,7 +58,6 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE.github }],
   creator: SITE.name,
   publisher: SITE.name,
-  // Canonical URL
   alternates: { canonical: siteUrl },
   openGraph: {
     type: "website",
@@ -157,6 +157,8 @@ export default function RootLayout({
         </Providers>
 
         <Footer />
+
+        <SifatAI />
       </body>
     </html>
   );
