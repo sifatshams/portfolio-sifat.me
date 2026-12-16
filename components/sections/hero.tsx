@@ -4,7 +4,12 @@ import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Reveal } from "@/components/ui/reveal";
 import { TypewriterClient } from "@/components/ui/typewriter-client";
 import { SITE } from "@/lib/data";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowUpRight,
   Github,
@@ -26,6 +31,7 @@ const ParticleField = dynamic(
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -170,8 +176,21 @@ export function Hero() {
           className="relative mx-auto flex w-full max-w-[560px] items-center justify-center"
         >
           {/* dark ambient glow */}
-          <div
+          <motion.div
             aria-hidden
+            animate={
+              shouldReduceMotion
+                ? {}
+                : {
+                    scale: [1, 1.12, 1],
+                    opacity: [0.7, 1, 0.7],
+                  }
+            }
+            transition={{
+              duration: 7,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
             className="absolute left-1/2 top-1/2 -z-10 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-950/70 blur-[110px]"
           />
 
@@ -189,19 +208,38 @@ export function Hero() {
 
           {/* floating image */}
           <motion.div
-            animate={{
-              y: [0, -9, 0, 7, 0],
-            }}
+            animate={
+              shouldReduceMotion
+                ? {}
+                : {
+                    y: [0, -12, 0, 8, 0],
+                    rotate: [0, 0.5, 0, -0.5, 0],
+                    scale: [1, 1.012, 1],
+                  }
+            }
             transition={{
-              duration: 6.5,
+              duration: 8,
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="relative w-full"
+            className="relative w-full will-change-transform"
           >
             {/* image shadow */}
-            <div
+            <motion.div
               aria-hidden
+              animate={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      scaleX: [1, 0.88, 1],
+                      opacity: [0.5, 0.25, 0.5],
+                    }
+              }
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
               className="absolute bottom-[8%] left-1/2 h-16 w-[55%] -translate-x-1/2 rounded-full bg-black/50 blur-3xl"
             />
 
@@ -209,6 +247,8 @@ export function Hero() {
             <img
               src="/hero-portrait.png"
               alt="Sifat Bin Anwar"
+              fetchPriority="high"
+              decoding="async"
               className="relative z-10 mx-auto block w-full max-w-[540px] object-contain drop-shadow-[0_25px_45px_rgba(0,0,0,0.5)]"
             />
           </motion.div>
